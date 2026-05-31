@@ -79,6 +79,7 @@ function buildHeaderInfo(params: SearchParams, rankUsed: number, totalRows: numb
 const COLUMNS = [
   "S.No",
   "Institute",
+  "Type",
   "State",
   "Program",
   "Seat Type",
@@ -99,6 +100,7 @@ const COLUMNS = [
 const REF_COLUMNS = [
   "S.No",
   "Institute",
+  "Type",
   "State",
   "Program",
   "Seat Type",
@@ -111,10 +113,10 @@ const REF_COLUMNS = [
   "2019 Closing",
 ] as const;
 
-// S.No, Institute, State, Program, SeatType, Gender, OS/AI, Quota, Pick,
+// S.No, Institute, Type, State, Program, SeatType, Gender, OS/AI, Quota, Pick,
 // HS Eligible, 2025 HS, Confidence, 2024..2019
-const COL_WIDTHS_MAIN = [5, 50, 18, 45, 12, 14, 11, 7, 8, 18, 10, 11, 14, 14, 14, 14, 14];
-const COL_WIDTHS_REF = [5, 50, 18, 45, 12, 14, 30, 14, 14, 14, 14, 14];
+const COL_WIDTHS_MAIN = [5, 50, 8, 18, 45, 12, 14, 11, 7, 8, 18, 10, 11, 14, 14, 14, 14, 14];
+const COL_WIDTHS_REF = [5, 50, 8, 18, 45, 12, 14, 30, 14, 14, 14, 14, 14];
 
 function buildMainSheet(rows: PivotRow[], headerInfo: (string | number)[][]) {
   const aoa: CellSpec[][] = [];
@@ -158,6 +160,7 @@ function buildMainSheet(rows: PivotRow[], headerInfo: (string | number)[][]) {
     const cells: CellSpec[] = [
       styledCell(i + 1, rowFill),
       styledCell(r.institute, rowFill),
+      styledCell(r.institute_type, rowFill, { alignment: { horizontal: "center" } }),
       styledCell(r.state ?? "", rowFill),
       styledCell(r.program, rowFill),
       styledCell(r.seat_type, rowFill),
@@ -208,6 +211,7 @@ function buildRefSheet(rows: PivotRow[], homeState: string) {
     const cells: CellSpec[] = [
       styledCell(i + 1, rowFill),
       styledCell(r.institute, rowFill),
+      styledCell(r.institute_type, rowFill, { alignment: { horizontal: "center" } }),
       styledCell(r.state ?? "", rowFill),
       styledCell(r.program, rowFill),
       styledCell(r.seat_type, rowFill),
